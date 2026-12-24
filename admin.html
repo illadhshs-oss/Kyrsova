@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Розсадник: адміністрування</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <a href="index.html">Розсадник</a>
+        <nav>
+            <a href="dashboard.html">Кабінет</a>
+            <a href="login.html">Вийти</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Адміністрування</h1>
+
+        <nav class="subnav" aria-label="Розділи адміністрування">
+            <a href="#users">Користувачі</a>
+            <a href="#messages">Повідомлення</a>
+            <a href="#backups">Резервні копії</a>
+            <a href="#log">Журнал</a>
+        </nav>
+
+        <section id="users">
+            <h2>Користувачі</h2>
+            <p id="users-message" hidden></p>
+
+            <table id="users-table">
+                <thead>
+                    <tr><th>Логін</th><th>Роль</th><th>Статус</th><th>Остання активність</th><th>Дії</th></tr>
+                </thead>
+                <tbody id="users-body">
+                    <!-- тестові рядки: потім видалите -->
+                    <tr>
+                        <td>anna</td><td>Працівник</td><td>Активний</td><td>03.12.2025 14:17</td>
+                        <td>
+                            <button type="button" class="btn btn-secondary btn-small" aria-label="Скинути пароль: anna">Скинути пароль</button>
+                            <button type="button" class="btn btn-danger btn-small" aria-label="Заблокувати: anna">Заблокувати</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>max</td><td>Працівник</td><td>Активний</td><td>03.12.2025 14:15</td>
+                        <td>
+                            <button type="button" class="btn btn-secondary btn-small" aria-label="Скинути пароль: max">Скинути пароль</button>
+                            <button type="button" class="btn btn-danger btn-small" aria-label="Заблокувати: max">Заблокувати</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Створити акаунт працівника</h3>
+            <form id="create-user-form">
+                <label>Логін *
+                    <input type="text" id="new-user-login" required minlength="3" autocomplete="off">
+                </label>
+                <label>Тимчасовий пароль *
+                    <input type="password" id="new-user-password" required minlength="6" autocomplete="new-password">
+                </label>
+                <label>Роль *
+                    <select id="new-user-role" required>
+                        <option value="">Оберіть роль</option>
+                        <option value="staff">Працівник</option>
+                        <option value="admin">Адміністратор</option>
+                    </select>
+                </label>
+                <button type="submit" class="btn">Створити акаунт</button>
+            </form>
+        </section>
+
+        <section id="messages">
+            <h2>Повідомлення користувачам</h2>
+            <p id="message-result" hidden></p>
+
+            <form id="message-form">
+                <label>Кому *
+                    <select id="message-to" required>
+                        <option value="">Оберіть отримувача</option>
+                        <optgroup label="Групи">
+                            <option value="all">Усім</option>
+                            <option value="staff">Усім працівникам</option>
+                            <option value="customers">Усім клієнтам</option>
+                        </optgroup>
+                        <optgroup label="Конкретний користувач" id="message-users">
+                            <!-- список користувачів підставить JavaScript; тестові: -->
+                            <option value="user:anna">anna</option>
+                            <option value="user:max">max</option>
+                        </optgroup>
+                    </select>
+                </label>
+                <label>Текст повідомлення *
+                    <textarea id="message-text" rows="3" maxlength="500" required></textarea>
+                </label>
+                <button type="submit" class="btn">Надіслати</button>
+            </form>
+        </section>
+
+        <section id="backups">
+            <h2>Резервні копії</h2>
+            <form id="backup-form">
+                <label>Періодичність
+                    <select id="backup-frequency">
+                        <option value="daily">Щодня</option>
+                        <option value="weekly">Щотижня</option>
+                    </select>
+                </label>
+                <label>Час
+                    <input type="time" id="backup-time" value="00:00">
+                </label>
+                <label>Скільки копій зберігати
+                    <input type="number" id="backup-keep" min="1" max="30" value="7">
+                </label>
+                <button type="submit" class="btn">Зберегти розклад</button>
+                <button type="button" id="backup-now" class="btn btn-secondary">Створити копію зараз</button>
+            </form>
+
+            <table id="backups-table">
+                <thead>
+                    <tr><th>Назва</th><th>Дата</th><th>Розмір</th><th>Дії</th></tr>
+                </thead>
+                <tbody id="backups-body">
+                    <tr>
+                        <td>FMS_2025-11-24_0917</td><td>24.11.2025</td><td>56 МБ</td>
+                        <td>
+                            <button type="button" class="btn btn-secondary btn-small" aria-label="Завантажити копію FMS_2025-11-24_0917">Завантажити</button>
+                            <button type="button" class="btn btn-danger btn-small" aria-label="Видалити копію FMS_2025-11-24_0917">Видалити</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="log">
+            <h2>Журнал дій</h2>
+            <table id="log-table">
+                <thead>
+                    <tr><th>Час</th><th>Користувач</th><th>Дія</th></tr>
+                </thead>
+                <tbody id="log-body">
+                    <tr><td>03.12.2025 14:17</td><td>anna</td><td>Додала рослину «Туя західна Смарагд»</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>Розсадник · Адміністрування</p>
+    </footer>
+</body>
+</html>

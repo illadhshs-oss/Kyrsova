@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Розсадник</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html">Розсадник</a>
+        <input type="search" id="search" placeholder="Пошук рослини за назвою" aria-label="Пошук рослини за назвою">
+        <nav>
+            <a href="login.html">Вхід</a>
+            <a href="cart.html">Кошик <span id="cart-count">0</span></a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Саджанці для вашого саду</h1>
+        <p>Хвойні, троянди, плодові дерева...</p>
+    </section>
+
+    <main>
+
+        <input type="checkbox" id="filters-toggle" class="filters-toggle" aria-label="Відкрити або закрити фільтри">
+
+        <aside>
+            <div class="filters-head">
+                <h2>Фільтри</h2>
+                <label for="filters-toggle" class="filters-close" aria-label="Закрити фільтри">✕</label>
+            </div>
+
+            
+                <fieldset>
+                    <legend>Категорія</legend>
+                    <label><input type="radio" name="cat" value="" checked> Усі рослини</label>
+                    <label><input type="radio" name="cat" value="Хвойні"> Хвойні</label>
+                    <label><input type="radio" name="cat" value="Троянди"> Троянди</label>
+                    <label><input type="radio" name="cat" value="Плодові дерева"> Плодові дерева</label>
+                    <label><input type="radio" name="cat" value="Злаки"> Злаки</label>
+                    <label><input type="radio" name="cat" value="Квіти"> Квіти</label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Сезон висадки</legend>
+                    <select id="season" aria-label="Сезон висадки">
+                        <option value="">Будь-який</option>
+                        <option value="весна">Весна</option>
+                        <option value="літо">Літо</option>
+                        <option value="осінь">Осінь</option>
+                        <option value="зима">Зима</option>
+                        <option value="весь сезон">Весь сезон</option>
+                    </select>
+                </fieldset>
+
+                                <fieldset>
+                    <legend>Ціна, грн</legend>
+                    <label>
+                        Від
+                        <input type="number" id="price-min" min="0" max="1500" placeholder="0"
+                               oninput="if (this.value > 1500) this.value = 1500; if (this.value < 0) this.value = 0;"
+                               onchange="var m = document.getElementById('price-max'); if (m.value !== '' && Number(this.value) > Number(m.value)) this.value = m.value;">
+                    </label>
+                    <label>
+                        До
+                        <input type="number" id="price-max" min="0" max="1500" placeholder="1500"
+                               oninput="if (this.value > 1500) this.value = 1500; if (this.value < 0) this.value = 0;"
+                               onchange="var m = document.getElementById('price-min'); if (this.value !== '' && Number(this.value) < Number(m.value)) this.value = m.value;">
+                    </label>
+                </fieldset>
+
+                <label class="check">
+                    <input type="checkbox" id="in-stock">
+                    Лише в наявності
+                </label>
+
+                <button type="button" id="reset" class="btn btn-secondary btn-block">Скинути фільтри</button>
+
+        </aside>
+
+        <label for="filters-toggle" class="filters-overlay"></label>
+
+        <section class="catalog">
+            <div class="catalog-bar">
+                <label for="filters-toggle" class="btn btn-secondary filters-open">Фільтри</label>
+                <p id="result-count">Знайдено рослин: 12</p>
+                <label>
+                    Сортування
+                    <select id="sort">
+                        <option value="name">За назвою</option>
+                        <option value="price-asc">Спочатку дешевші</option>
+                        <option value="price-desc">Спочатку дорожчі</option>
+                    </select>
+                </label>
+            </div>
+
+            <p id="loading" hidden>Завантаження…</p>
+            <p id="load-error" hidden>Не вдалося завантажити рослини. Спробуйте оновити сторінку.</p>
+
+            <div id="grid">
+                <!-- тестова картка: коли напишете JavaScript, видаліть її -->
+                <article>
+                    <img src="img/thuja.jpg" alt="Туя західна Смарагд">
+                    <h3><a href="plant.html?id=1">Туя західна Смарагд</a></h3>
+                    <p class="latin">Thuja occidentalis 'Smaragd'</p>
+                    <p class="stock">В наявності: 35</p>
+                    <div class="card-foot">
+                        <span class="price">420 грн</span>
+                        <button type="button" class="btn">У кошик</button>
+                    </div>
+                </article>
+            </div>
+
+            <p id="empty" hidden>Нічого не знайдено. Змініть фільтри або натисніть «Скинути фільтри».</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <h3>Розсадник</h3>
+        <address>м. Вінниця, вул. Політехнічна 26б</address>
+        <p>Телефон: <a href="tel:+380699963207">+380 69 996 32 07</a></p>
+        <p>Пошта: <a href="mailto:rozsadnyk@example.com">rozsadnyk@example.com</a></p>
+        <p>Графік роботи: Пн–Сб, 9:00–18:00</p>
+
+        <iframe src="https://maps.google.com/maps?q=Вінниця, вул. Політехнічна 26б&output=embed" loading="lazy" title="Карта: Вінниця, вул. Політехнічна 26б"></iframe>
+
+        <nav aria-label="Соціальні мережі">
+            <a href="#" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="#" target="_blank" rel="noopener noreferrer">TikTok</a>
+            <a href="#" target="_blank" rel="noopener noreferrer">Telegram</a>
+        </nav>
+    </footer>
+
+</body>
+</html>
