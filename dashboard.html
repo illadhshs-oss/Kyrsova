@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Розсадник: робочий кабінет</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <a href="index.html">Розсадник</a>
+        <nav>
+            <a href="index.html">До каталогу</a>
+            <a href="login.html">Вийти</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Робочий кабінет</h1>
+
+        <section>
+            <h2>Мій профіль</h2>
+            <p>Логін: <span id="staff-login"></span></p>
+            <p>Роль: <span id="staff-role" class="badge">Працівник</span></p>
+            <p>Статус: <span id="staff-status">Активний</span></p>
+            <p>Останній вхід: <span id="staff-last-login">—</span></p>
+        </section>
+
+        <section>
+            <h2>Швидкі дії</h2>
+            <div class="cards">
+                <a class="card-link" href="staff.html"><h3>Рослини</h3><p>Додати, змінити й видалити рослини</p></a>
+                <a class="card-link" href="staff.html#orders"><h3>Замовлення</h3><p>Змінити статус замовлень</p></a>
+                <!-- лише для адміністратора: JavaScript покаже блок за роллю -->
+                <a class="card-link" href="admin.html" data-role="admin" hidden><h3>Адміністрування</h3><p>Користувачі, копії, налаштування</p></a>
+            </div>
+        </section>
+
+        <section>
+            <h2>Сьогодні</h2>
+            <ul>
+                <li>Нових замовлень: <strong id="stat-new-orders">0</strong></li>
+                <li>Рослин із малим залишком: <strong id="stat-low-stock">0</strong></li>
+                <li>Усього рослин: <strong id="stat-plants">0</strong></li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Малий залишок</h2>
+            <p id="low-stock-empty" hidden>Усе в нормі: рослин із малим залишком немає.</p>
+            <table id="low-stock-table">
+                <thead>
+                    <tr><th>Назва</th><th>Залишок</th><th>Дії</th></tr>
+                </thead>
+                <tbody id="low-stock-body">
+                    <!-- тестовий рядок: потім видалите -->
+                    <tr>
+                        <td>Ялина колюча Глаука</td>
+                        <td>0</td>
+                        <td><a href="staff.html" class="btn btn-small">Поповнити</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>Розсадник · Робочий кабінет</p>
+    </footer>
+</body>
+</html>
