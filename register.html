@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Розсадник: реєстрація</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <a href="index.html">Розсадник</a>
+        <nav>
+            <a href="index.html">До каталогу</a>
+            <a href="cart.html">Кошик <span id="cart-count">0</span></a>
+        </nav>
+    </header>
+
+    <main>
+
+        <h1>Реєстрація</h1>
+        <p>Поля, позначені *, обов'язкові.</p>
+
+        <p id="register-message" hidden></p>
+
+        <form id="register-form">
+
+            <label>
+                Логін *
+                <input type="text" id="reg-login" required minlength="3" autocomplete="username" placeholder="Мінімум 3 символи">
+            </label>
+
+            <label>
+                Телефон *
+                <input type="tel" id="reg-phone" required autocomplete="tel" placeholder="+380 __ ___ __ __">
+            </label>
+
+            <label>
+                Пароль *
+                <input type="password" id="reg-password" required minlength="6" autocomplete="new-password" placeholder="Мінімум 6 символів">
+            </label>
+
+            <label>
+                Повторіть пароль *
+                <input type="password" id="reg-password2" required minlength="6" autocomplete="new-password">
+            </label>
+
+            <label class="check"><input type="checkbox" id="show-password"> Показати паролі</label>
+
+            <button type="submit" class="btn btn-block">Зареєструватися</button>
+        </form>
+
+        <p>Вже є акаунт? <a href="login.html">Увійти</a></p>
+
+        <div class="register-info">
+            <h2>Чому варто зареєструватися</h2>
+            <ul>
+                <li>Історія всіх ваших замовлень</li>
+                <li>Статус кожного замовлення: прийняте чи відвантажене</li>
+                <li>Швидке оформлення без повторного введення даних</li>
+            </ul>
+            <p class="register-help">Потрібна допомога? Телефонуйте: <a href="tel:+380699963207">+380 69 996 32 07</a></p>
+        </div>
+
+    </main>
+
+    <footer>
+
+        <h3>Розсадник</h3>
+
+        <address>м. Вінниця, вул. Політехнічна 26б</address>
+
+        <p>Телефон: <a href="tel:+380699963207">+380 69 996 32 07</a></p>
+        <p>Пошта: <a href="mailto:rozsadnyk@example.com">rozsadnyk@example.com</a></p>
+        <p>Графік роботи: Пн–Сб, 9:00–18:00</p>
+
+        <nav aria-label="Соціальні мережі">
+            <a href="#" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="#" target="_blank" rel="noopener noreferrer">TikTok</a>
+            <a href="#" target="_blank" rel="noopener noreferrer">Telegram</a>
+        </nav>
+
+    </footer>
+</body>
+</html>

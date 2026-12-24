@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Розсадник: рослина</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+
+        <a href="index.html">Розсадник</a>
+        <nav>
+            <a href="index.html">До каталогу</a>
+            <a href="cart.html">Кошик <span id="cart-count">0</span></a>
+        </nav>
+
+    </header>
+
+    <main>
+        <p id="plant-not-found" hidden>Рослину не знайдено. <a href="index.html">Повернутися до каталогу</a></p>
+
+        <article id="plant">
+
+            <img id="plant-image" src="img/thuja.jpg" alt="Туя західна Смарагд">
+
+            <h1 id="plant-name">Туя західна Смарагд</h1>
+
+            <p id="plant-latin">Thuja occidentalis ‘Smaragd’</p>
+
+            <p id="plant-price">420 грн</p>
+
+            <p id="plant-stock">В наявності: 35</p>
+
+            <h2>Характеристики</h2>
+
+            <ul>
+                <li>Категорія: <span id="plant-category">Хвойні</span></li>
+                <li>Висота: <span id="plant-height">80–100 см</span></li>
+                <li>Тип посадкового матеріалу: <span id="plant-pot">контейнер</span></li>
+                <li>Сезон висадки: <span id="plant-season">весь сезон</span></li>
+                <li>Світло: <span id="plant-light">сонце</span></li>
+                <li>Морозостійкість: зона <span id="plant-frost">4</span></li>
+            </ul>
+
+            <h2>Опис</h2>
+            <p id="plant-description">Туя західна Смарагд: компактна вічнозелена рослина з вузькою конічною кроною.</p>
+
+            <label>
+                Кількість
+                <input type="number" id="plant-qty" value="1" min="1">
+            </label>
+
+            <button type="button" id="add-to-cart">У кошик</button>
+        </article>
+    
+    </main>
+
+    <footer>
+
+        <h3>Розсадник</h3>
+
+        <address>
+            м. Вінниця, вул. Політехнічна 26б
+        </address>
+
+        <p>Телефон: <a href="tel:+380699963207">+380 69 996 32 07</a></p>
+        <p>Пошта: <a href="mailto:rozsadnyk@example.com">rozsadnyk@example.com</a></p>
+        <p>Графік роботи: Пн–Сб, 9:00–18:00</p>
+
+        <nav aria-label="Соціальні мережі">
+            <a href="#" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="#" target="_blank" rel="noopener noreferrer">TikTok</a>
+            <a href="#" target="_blank" rel="noopener noreferrer">Telegram</a>
+        </nav>
+
+    </footer>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Розсадник: керування рослинами</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html">Розсадник</a>
+        <nav>
+            <a href="index.html">До каталогу</a>
+            <a href="dashboard.html">Кабінет</a>
+            <a href="login.html">Вийти</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <h1>Керування рослинами</h1>
+
+        <section>
+            <h2>Додати рослину</h2>
+            <p id="message" hidden></p>
+
+            <form id="plant-form" enctype="multipart/form-data">
+
+                <p class="wide">Поля, позначені *, обов'язкові.</p>
+
+                <fieldset>
+                    <legend>Основне</legend>
+
+                    <label>
+                        Назва *
+                        <input type="text" id="name" required>
+                    </label>
+
+                    <label>
+                        Латинська назва
+                        <input type="text" id="latin" placeholder="Наприклад: Thuja occidentalis">
+                    </label>
+
+                    <label>
+                        Категорія *
+                        <select id="category" required>
+                            <option value="">Оберіть категорію</option>
+                            <option value="Хвойні">Хвойні</option>
+                            <option value="Троянди">Троянди</option>
+                            <option value="Плодові дерева">Плодові дерева</option>
+                            <option value="Злаки">Злаки</option>
+                            <option value="Квіти">Квіти</option>
+                        </select>
+                    </label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Ціна й залишок</legend>
+
+                    <label>
+                        Ціна, грн *
+                        <input type="number" id="price" min="1" required>
+                    </label>
+
+                    <label>
+                        Кількість на складі *
+                        <input type="number" id="stock" min="0" required>
+                    </label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Характеристики</legend>
+
+                    <label>
+                        Висота
+                        <input type="text" id="height" placeholder="Наприклад: 80–100 см">
+                    </label>
+
+                    <label>
+                        Тип посадкового матеріалу
+                        <select id="pot">
+                            <option value="">Оберіть тип</option>
+                            <option value="контейнер">Контейнер</option>
+                            <option value="відкрите коріння">Відкрите коріння</option>
+                            <option value="цибулини">Цибулини</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Сезон висадки
+                        <select id="season">
+                            <option value="">Оберіть сезон</option>
+                            <option value="весна">Весна</option>
+                            <option value="літо">Літо</option>
+                            <option value="осінь">Осінь</option>
+                            <option value="зима">Зима</option>
+                            <option value="весь сезон">Весь сезон</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Світло
+                        <select id="light">
+                            <option value="">Оберіть</option>
+                            <option value="сонце">Сонце</option>
+                            <option value="напівтінь">Напівтінь</option>
+                            <option value="тінь">Тінь</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Зона морозостійкості (1–11)
+                        <input type="number" id="frost" min="1" max="11" placeholder="Наприклад: 5">
+                    </label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Фото й опис</legend>
+
+                    <label class="wide">
+                        Фото рослини
+                        <input type="file" id="image" accept="image/*">
+                    </label>
+
+                    <img id="image-preview" alt="Попередній перегляд фото" hidden>
+
+                    <label class="wide">
+                        Опис
+                        <textarea id="description" rows="4"></textarea>
+                    </label>
+                </fieldset>
+
+                <button type="submit" class="btn">Додати рослину</button>
+                <button type="reset" class="btn btn-secondary">Очистити</button>
+
+            </form>
+        </section>
+
+        <section>
+            <h2>Усі рослини</h2>
+
+            <table id="plants-table">
+                <thead>
+                    <tr>
+                        <th>Назва</th>
+                        <th>Категорія</th>
+                        <th>Ціна</th>
+                        <th>Залишок</th>
+                        <th>Дії</th>
+                    </tr>
+                </thead>
+                <tbody id="plants-body">
+                    <!-- тестовий рядок: коли напишете JavaScript, видаліть його -->
+                    <tr>
+                        <td>Туя західна Смарагд</td>
+                        <td>Хвойні</td>
+                        <td>420 грн</td>
+                        <td>35</td>
+                        <td>
+                            <button type="button" class="btn btn-secondary btn-small" aria-label="Редагувати: Туя західна Смарагд">Редагувати</button>
+                            <button type="button" class="btn btn-danger btn-small" aria-label="Видалити: Туя західна Смарагд">Видалити</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="orders">
+            <h2>Замовлення</h2>
+
+            <p id="staff-orders-empty" hidden>Замовлень поки немає.</p>
+
+            <table id="staff-orders-table">
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>Дата</th>
+                        <th>Замовник</th>
+                        <th>Сума</th>
+                        <th>Статус</th>
+                        <th>Дії</th>
+                    </tr>
+                </thead>
+                <tbody id="staff-orders-body">
+                    <!-- тестовий рядок: потім видалите -->
+                    <tr>
+                        <td>25</td>
+                        <td>03.12.2025</td>
+                        <td>Магазин «Прод Макс»</td>
+                        <td>14521,82 грн</td>
+                        <td>
+                            <select aria-label="Статус замовлення 25">
+                                <option value="accepted" selected>Прийняте</option>
+                                <option value="shipped">Відвантажене</option>
+                            </select>
+                        </td>
+                        <td><button type="button" class="btn btn-small" aria-label="Зберегти статус замовлення 25">Зберегти</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Розсадник · Панель працівника</p>
+    </footer>
+
+</body>
+</html>
