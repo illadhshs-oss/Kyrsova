@@ -1,0 +1,1707 @@
+/* ===== ОСНОВА ===== */
+/* Padding і рамка не збільшують розмір елемента */
+* {
+    box-sizing: border-box;
+}
+
+/* Змінні: кольори й розміри в одному місці, далі використовуємо як var(--назва) */
+:root {
+    --main: #2c4a3b;
+    --accent: #4f7a3d;
+    --bg: #eef2ec;
+    --white: #ffffff;
+    --text: #2b2b2b;
+    --price: #8e2f52;
+    --border: #d3dccf;
+    --danger: #b3261e;
+    --success-bg: #e3f1dc;
+    --container: 1700px;
+    --radius: 14px;
+    --shadow: 0 1px 2px rgba(20, 40, 30, 0.06), 0 4px 14px rgba(20, 40, 30, 0.08);
+}
+
+/* Сторінка: фон, шрифт, колір тексту, відстань між рядками */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+/* Посилання: без підкреслення, колір беруть від батька */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* ===== ШАПКА ===== */
+/* Темна смуга: логотип, пошук і меню в один рядок (flexbox) */
+header {
+    background: var(--main);
+    color: white;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Логотип: перше посилання в шапці */
+header>a:first-child {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Пошук займає весь вільний простір між логотипом і меню */
+header input[type="search"] {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+/* Меню притиснуте до правого краю */
+header nav {
+    display: flex;
+    gap: 16px;
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+/* Кружечок із кількістю товарів у кошику */
+#cart-count {
+    background: var(--price);
+    color: white;
+    border-radius: 12px;
+    padding: 1px 8px;
+    font-size: 14px;
+}
+
+/* ===== ВМІСТ СТОРІНКИ ===== */
+/* Базова ширина; нижче в «Каркасі» її замінює --container */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Вступний блок на головній */
+.hero {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 20px 0;
+}
+
+/* Заголовки зеленим кольором */
+h1, h2, h3 {
+    color: var(--main);
+}
+
+/* ===== ФУТЕР ===== */
+footer {
+    background: var(--main);
+    color: white;
+    padding: 24px 20px;
+    margin-top: 30px;
+}
+
+footer h3 {
+    margin-top: 0;
+    color: white;
+}
+
+footer address {
+    font-style: normal;
+}
+
+footer a {
+    text-decoration: underline;
+}
+
+footer nav {
+    display: flex;
+    gap: 16px;
+}
+
+footer iframe {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    height: 300px;
+    border: 0;
+    margin: 16px 0;
+}
+
+/* ===== КНОПКИ ===== */
+/* Основна кнопка; варіанти нижче змінюють лише колір чи розмір */
+.btn {
+    display: inline-block;
+    background: var(--main);
+    color: white;
+    border: 1px solid var(--main);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 15px;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--main);
+}
+
+.btn-secondary:hover {
+    background: var(--bg);
+    color: var(--main);
+}
+
+.btn-danger {
+    background: var(--danger);
+    border-color: var(--danger);
+}
+
+.btn-danger:hover {
+    background: #8c1d18;
+    border-color: #8c1d18;
+}
+
+/* Розмір: маленька й на всю ширину */
+.btn-small {
+    padding: 6px 10px;
+    font-size: 14px;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+/* Вимкнена кнопка: бліда, курсор «заборонено» */
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Елементи з атрибутом hidden завжди приховані (інакше display їх би показав) */
+[hidden] {
+    display: none !important;
+}
+
+/* ===== ПОЛЯ ФОРМ: єдиний вигляд ===== */
+select,
+input[type="text"],
+input[type="number"],
+input[type="password"],
+input[type="tel"],
+textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 16px;
+    font-family: inherit;
+}
+
+/* Видима обводка, коли ходять по сторінці клавішею Tab */
+a:focus-visible,
+.btn:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* ===== ТАБЛИЦІ ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: var(--bg);
+    color: var(--main);
+}
+
+td input[type="number"] {
+    width: 70px;
+}
+
+/* ===== Фільтри, що виїжджають збоку ===== */
+
+.filters-toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+aside {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 300px;
+    max-width: 85%;
+    height: 100%;
+    overflow-y: auto;
+    background: var(--white);
+    padding: 16px;
+    z-index: 20;
+    box-shadow: 4px 0 16px rgba(0, 0, 0, 0.2);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.3s, visibility 0.3s;
+}
+
+.filters-toggle:checked ~ aside {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+.filters-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 10;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+}
+
+.filters-toggle:checked ~ .filters-overlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+.filters-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.filters-head h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.filters-close {
+    cursor: pointer;
+    font-size: 22px;
+    padding: 4px 8px;
+}
+
+.filters-open {
+    cursor: pointer;
+}
+
+fieldset {
+    border: none;
+    padding: 0;
+    margin: 0 0 16px;
+}
+
+legend {
+    font-weight: bold;
+    padding: 0;
+    margin-bottom: 6px;
+}
+
+fieldset label {
+    display: block;
+    margin-bottom: 4px;
+    cursor: pointer;
+}
+
+aside>label {
+    display: block;
+    margin-bottom: 14px;
+    cursor: pointer;
+}
+
+/* ===== Каталог ===== */
+
+.catalog-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.catalog-bar p {
+    margin: 0;
+}
+
+.catalog-bar select {
+    width: auto;
+}
+
+/* Сітка карток: початкові 4 колонки (нижче замінюються на auto-fill) */
+#grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+/* Картка рослини */
+#grid article {
+    position: relative;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    padding-bottom: 14px;
+}
+
+#grid article img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    background: var(--bg);
+}
+
+#grid article h3 {
+    margin: 12px 14px 0;
+    font-size: 17px;
+}
+
+#grid article p {
+    margin: 4px 14px 0;
+}
+
+/* Латинська назва, наявність, нижній рядок картки з ціною */
+.latin {
+    font-style: italic;
+    font-size: 14px;
+    opacity: 0.75;
+}
+
+.stock {
+    color: var(--accent);
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.card-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 12px 14px 0;
+}
+
+.price {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--price);
+}
+
+/* Вся картка клікабельна: невидимий шар посилання розтягнутий на картку */
+#grid article h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+#grid article button {
+    position: relative;
+    z-index: 1;
+}
+
+#grid article:hover {
+    border-color: var(--accent);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* Повідомлення «Нічого не знайдено» */
+#empty {
+    text-align: center;
+    padding: 30px 0;
+}
+
+/* ===== ВНУТРІШНІ СТОРІНКИ ===== */
+/* Секції стають білими картками */
+main>section:not(.catalog) {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+main>section h2 {
+    margin-top: 0;
+}
+
+/* Форми: сітка з відступами, підпис над полем */
+main form {
+    display: grid;
+    gap: 14px;
+}
+
+main form label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-weight: bold;
+}
+
+/* Прапорець із підписом в один рядок */
+.check {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    font-weight: normal;
+}
+
+/* Старе обмеження ширини (нижче перекрите) */
+#login-form, #register-form {
+    max-width: 420px;
+}
+
+/* Форми працівника й замовлення: дві колонки (нижче перекроєні) */
+#plant-form, #order-form {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.wide {
+    grid-column: span 2;
+}
+
+#plant-form fieldset {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    margin: 0;
+}
+
+#order-form fieldset {
+    grid-column: span 2;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    margin: 0;
+}
+
+#plant-form img {
+    max-width: 200px;
+    border-radius: 6px;
+}
+
+/* Сторінка рослини: базові стилі (нижче перекриті кроком 8) */
+#plant {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 20px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+#plant img {
+    max-width: 100%;
+    border-radius: 8px;
+}
+
+#plant-latin {
+    font-style: italic;
+    opacity: 0.75;
+}
+
+#plant-price {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--price);
+}
+
+#plant-stock {
+    color: var(--accent);
+    font-weight: bold;
+}
+
+#plant ul {
+    padding-left: 20px;
+}
+
+#plant label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+#plant label input {
+    width: 90px;
+    margin-left: 8px;
+}
+
+#plant button {
+    margin-top: 16px;
+}
+
+/* ===== ПОВІДОМЛЕННЯ: успіх (зелене) і помилка (червоне) ===== */
+#message,
+#register-message,
+#order-message,
+#users-message,
+#message-result {
+    background: var(--success-bg);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 10px;
+}
+
+#error {
+    background: #fbecea;
+    border: 1px solid var(--danger);
+    color: var(--danger);
+    border-radius: 8px;
+    padding: 10px;
+}
+
+/* ===== КАБІНЕТИ Й АДМІНКА ===== */
+/* Мітка ролі */
+.badge {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    border-radius: 12px;
+    padding: 1px 10px;
+    font-size: 14px;
+}
+
+/* Плитки швидких дій */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.card-link {
+    display: block;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    background: var(--bg);
+}
+
+.card-link:hover {
+    border-color: var(--accent);
+}
+
+.card-link h3 {
+    margin: 0 0 6px;
+}
+
+.card-link p {
+    margin: 0;
+}
+
+/* Посилання розділів в адмінці */
+.subnav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-bottom: 20px;
+}
+
+.subnav a {
+    text-decoration: underline;
+}
+
+.btn-secondary:hover {
+    border-color: var(--main);
+}
+
+main form button {
+    justify-self: start;
+}
+
+textarea:focus-visible, button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* ===== 2. Каркас: ширина сторінки й футер знизу ===== */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    width: 100%;
+    max-width: var(--container);
+}
+
+header,
+footer {
+    padding-inline: max(20px, calc((100% - var(--container)) / 2 + 20px));
+}
+
+footer {
+    margin-top: auto;
+    padding-block: 18px;
+}
+
+.hero {
+    width: 100%;
+    max-width: var(--container);
+    padding: 24px 20px 0;
+}
+
+/* ===== 3. Футер: щільний, контакти зліва, карта справа ===== */
+footer h3 {
+    margin-bottom: 6px;
+}
+
+footer p {
+    margin: 2px 0;
+}
+
+footer address {
+    margin: 4px 0;
+}
+
+footer:has(iframe) {
+    display: grid;
+    grid-template-columns: 1fr minmax(280px, 480px);
+    column-gap: 40px;
+    align-content: start;
+}
+
+footer:has(iframe) > * {
+    grid-column: 1;
+}
+
+footer:has(iframe) iframe {
+    grid-column: 2;
+    grid-row: 1 / span 7;
+    max-width: none;
+    height: 100%;
+    min-height: 200px;
+    margin: 0;
+}
+
+/* ===== 4. Кнопки: усі виглядають нормально навіть без класу ===== */
+button {
+    font-family: inherit;
+    background: var(--main);
+    color: white;
+    border: 1px solid var(--main);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+td button {
+    padding: 6px 10px;
+    font-size: 14px;
+}
+
+#cart-body button {
+    background: var(--danger);
+    border-color: var(--danger);
+}
+
+#cart-body button:hover {
+    background: #8c1d18;
+    border-color: #8c1d18;
+}
+
+input[type="time"] {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 16px;
+    font-family: inherit;
+}
+
+/* ===== 5. Каталог: картки заповнюють рядок ===== */
+#grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+/* ===== 6. Реєстрація ===== */
+main:has(#register-form) {
+    display: grid;
+    grid-template-columns: 1fr 440px;
+    column-gap: 56px;
+    align-items: start;
+    max-width: calc(var(--container) - 40px);
+    margin: 24px auto;
+    padding: 56px 64px;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+main:has(#register-form) > :not(.register-info) {
+    grid-column: 1;
+}
+
+main:has(#register-form) h1 {
+    font-size: 40px;
+    margin: 0 0 12px;
+}
+
+main:has(#register-form) p {
+    font-size: 17px;
+}
+
+#register-form {
+    max-width: none;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 32px;
+    margin: 12px 0 8px;
+}
+
+#register-form label {
+    font-size: 16px;
+}
+
+#register-form input[type="text"],
+#register-form input[type="tel"],
+#register-form input[type="password"] {
+    padding: 14px 16px;
+    font-size: 17px;
+}
+
+#register-form .check,
+#register-form button {
+    grid-column: 1 / -1;
+}
+
+#register-form button {
+    justify-self: stretch;
+    padding: 16px;
+    font-size: 18px;
+}
+
+/* Зелена панель (спільна для входу й реєстрації) */
+.register-info {
+    grid-column: 2;
+    grid-row: 1 / span 6;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    padding: 40px;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--main), var(--accent));
+    color: white;
+}
+
+.register-info h2 {
+    color: white;
+    margin-top: 0;
+    font-size: 28px;
+}
+
+.register-info ul {
+    padding-left: 22px;
+    margin: 0;
+    font-size: 18px;
+    line-height: 2;
+}
+
+.register-info .register-help {
+    margin: auto 0 0;
+    padding-top: 24px;
+    font-size: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.register-info a {
+    text-decoration: underline;
+}
+
+/* ===== 7. Вхід: такий самий розмір, як реєстрація ===== */
+main:has(#login-form) {
+    display: grid;
+    grid-template-columns: 1fr 440px;
+    column-gap: 56px;
+    align-items: start;
+    max-width: calc(var(--container) - 40px);
+    margin: 24px auto;
+    padding: 56px 64px;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+main:has(#login-form) > :not(.register-info) {
+    grid-column: 1;
+}
+
+main:has(#login-form) h1 {
+    font-size: 40px;
+    margin: 0 0 12px;
+}
+
+main:has(#login-form) p {
+    font-size: 17px;
+}
+
+#login-form {
+    max-width: 560px;
+    gap: 24px;
+    margin: 12px 0 8px;
+}
+
+#login-form label {
+    font-size: 16px;
+}
+
+#login-form input[type="text"],
+#login-form input[type="password"] {
+    padding: 14px 16px;
+    font-size: 17px;
+}
+
+#login-form button {
+    width: 100%;
+    padding: 16px;
+    font-size: 18px;
+}
+
+/* ===== 8. Сторінка рослини ===== */
+#plant {
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(320px, 45%) 1fr;
+    column-gap: 40px;
+    align-items: start;
+    padding: 28px;
+}
+
+#plant > img {
+    grid-column: 1;
+    grid-row: 1 / span 12;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    border-radius: var(--radius);
+}
+
+#plant > :not(img) {
+    grid-column: 2;
+}
+
+#plant h1 {
+    font-size: 36px;
+    margin: 0 0 4px;
+}
+
+#plant h2 {
+    font-size: 20px;
+    margin: 18px 0 6px;
+}
+
+#plant p,
+#plant li {
+    font-size: 17px;
+}
+
+#plant p {
+    margin: 4px 0;
+}
+
+#plant ul {
+    margin: 6px 0;
+}
+
+#plant #plant-price {
+    font-size: 30px;
+}
+
+#plant button {
+    justify-self: start;
+    padding: 14px 36px;
+    font-size: 17px;
+}
+
+/* ===== 9. Кошик: позиції зліва, оформлення справа ===== */
+main:has(#cart-table) {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 14px;
+    align-items: start;
+}
+
+main:has(#cart-table) > h1 {
+    grid-column: 1 / -1;
+}
+
+main:has(#cart-table) > section {
+    margin-bottom: 0;
+}
+
+main:has(#cart-table) > section:last-of-type {
+    position: sticky;
+    top: 70px;
+}
+
+#order-form {
+    grid-template-columns: 1fr;
+}
+
+#order-form .wide,
+#order-form fieldset {
+    grid-column: auto;
+}
+
+/* ===== 10. Сторінка працівника: форма зліва, таблиці справа ===== */
+main:has(#plant-form) {
+    display: grid;
+    grid-template-columns: minmax(380px, 520px) 1fr;
+    grid-template-rows: auto auto 1fr;
+    gap: 14px;
+    align-items: start;
+}
+
+main:has(#plant-form) > h1 {
+    grid-column: 1 / -1;
+}
+
+main:has(#plant-form) > section {
+    margin-bottom: 0;
+}
+
+main:has(#plant-form) > section:first-of-type {
+    grid-row: 2 / span 2;
+}
+
+#plant-form {
+    grid-template-columns: 1fr;
+}
+
+#plant-form .wide,
+#plant-form fieldset {
+    grid-column: auto;
+}
+
+#plant-form fieldset .wide {
+    grid-column: 1 / -1;
+}
+
+/* ===== 11. Особистий і робочий кабінет ===== */
+main:is(:has(#user-login), :has(#staff-login)) {
+    display: grid;
+    gap: 14px;
+    align-items: start;
+}
+
+main:is(:has(#user-login), :has(#staff-login)) > h1 {
+    margin: 0;
+}
+
+main:is(:has(#user-login), :has(#staff-login)) > section {
+    margin-bottom: 0;
+}
+
+/* Шапка профілю */
+main:is(:has(#user-login), :has(#staff-login)) > section:first-of-type {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 36px;
+    padding: 20px 28px;
+    background: linear-gradient(135deg, var(--main), var(--accent));
+    color: white;
+}
+
+main:is(:has(#user-login), :has(#staff-login)) > section:first-of-type::before {
+    content: "👤";
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    font-size: 28px;
+}
+
+main:is(:has(#user-login), :has(#staff-login)) > section:first-of-type h2 {
+    color: white;
+    margin: 0 12px 0 0;
+}
+
+main:is(:has(#user-login), :has(#staff-login)) > section:first-of-type p {
+    margin: 0;
+}
+
+main:is(:has(#user-login), :has(#staff-login)) > section:first-of-type .badge {
+    background: white;
+    color: var(--main);
+    font-weight: bold;
+}
+
+/* Особистий кабінет */
+main:has(#user-login) {
+    grid-template-columns: 1fr;
+}
+
+main:has(#user-login) > section:last-of-type {
+    padding: 24px 28px;
+}
+
+main:has(#user-login) th,
+main:has(#user-login) td {
+    padding: 12px 14px;
+}
+
+/* Робочий кабінет */
+main:has(#staff-login) {
+    grid-template-columns: 2fr 1fr;
+    grid-template-areas:
+        "title title"
+        "profile profile"
+        "stats stats"
+        "low quick";
+}
+
+main:has(#staff-login) > h1 { grid-area: title; }
+main:has(#staff-login) > section:nth-of-type(1) { grid-area: profile; }
+main:has(#staff-login) > section:nth-of-type(2) { grid-area: quick; }
+main:has(#staff-login) > section:nth-of-type(3) { grid-area: stats; }
+main:has(#staff-login) > section:nth-of-type(4) { grid-area: low; }
+
+main:has(#staff-login) > section:nth-of-type(3) ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+main:has(#staff-login) > section:nth-of-type(3) li {
+    display: flex;
+    flex-direction: column-reverse;
+    padding: 18px 20px;
+    background: var(--bg);
+    border-radius: 10px;
+}
+
+main:has(#staff-login) > section:nth-of-type(3) li strong {
+    font-size: 40px;
+    line-height: 1.1;
+    color: var(--main);
+}
+
+main:has(#staff-login) .cards {
+    grid-template-columns: 1fr;
+}
+
+/* ===== 12. Адмінка ===== */
+main:has(.subnav) {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    align-items: start;
+}
+
+main:has(.subnav) > h1,
+main:has(.subnav) > .subnav,
+#users,
+#log {
+    grid-column: 1 / -1;
+}
+
+main:has(.subnav) > section {
+    margin-bottom: 0;
+}
+
+#create-user-form {
+    grid-template-columns: repeat(3, 1fr) auto;
+    align-items: end;
+    gap: 12px 16px;
+}
+
+#backup-form {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: end;
+    gap: 12px 16px;
+}
+
+/* ===== Дрібні правки для ноутбука ===== */
+
+/* Менший проміжок між заголовком і вмістом */
+main:has(.subnav) > h1,
+main:has(#plant-form) > h1 {
+    margin: 0;
+}
+
+.subnav {
+    margin-bottom: 0;
+}
+
+/* Відступ між формою резервних копій і таблицею під нею */
+#backup-form {
+    margin-bottom: 14px;
+}
+
+/* ===== СУЧАСНИЙ ВИГЛЯД: тіні, банер, анімації ===== */
+
+/* Додаткові змінні для тіней і плавності */
+:root {
+    --shadow-lg: 0 10px 30px rgba(20, 40, 30, 0.16);
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Плавна прокрутка до розділів; відступ, щоб липка шапка не закривала заголовок */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 70px;
+}
+
+/* Липка шапка: лишається зверху при прокрутці, фон трохи розмитий */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: rgba(44, 74, 59, 0.94);
+    backdrop-filter: blur(10px);
+}
+
+/* Банер на головній: зелений градієнт замість звичайного заголовка */
+.hero {
+    width: calc(100% - 40px);
+    max-width: calc(var(--container) - 40px);
+    margin: 16px auto 0;
+    padding: 28px 32px;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--main), var(--accent));
+    color: white;
+    box-shadow: var(--shadow-lg);
+}
+
+.hero h1 {
+    margin: 0 0 6px;
+    font-size: clamp(26px, 3.5vw, 40px);
+    color: white;
+}
+
+.hero p {
+    margin: 0;
+    font-size: 17px;
+    opacity: 0.92;
+}
+
+/* М'які тіні замість рамок */
+#grid article,
+main > section:not(.catalog),
+#plant {
+    border: none;
+    box-shadow: var(--shadow);
+}
+
+/* Картка піднімається при наведенні, фото трохи збільшується */
+#grid article {
+    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+#grid article:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+#grid article img {
+    transition: transform 0.4s var(--ease);
+}
+
+#grid article:hover img {
+    transform: scale(1.05);
+}
+
+/* Кнопки й плитки: плавна зміна, легкий підйом, «натискання» */
+.btn,
+button,
+.card-link {
+    transition: background 0.2s, border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.btn:hover,
+button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active,
+button:active {
+    transform: scale(0.97);
+}
+
+button:disabled:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.card-link:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+/* Поля: зелене сяйво навколо активного */
+select,
+input[type="text"],
+input[type="number"],
+input[type="password"],
+input[type="tel"],
+input[type="time"],
+textarea {
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+select:focus,
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(79, 122, 61, 0.2);
+}
+
+/* Рядок таблиці підсвічується при наведенні */
+tbody tr {
+    transition: background 0.15s;
+}
+
+tbody tr:hover {
+    background: var(--bg);
+}
+
+/* Поява: знизу вгору й з прозорості */
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero,
+main > section:not(.catalog),
+main:has(#login-form),
+main:has(#register-form),
+#plant,
+#grid article {
+    animation: fade-up 0.5s var(--ease) backwards;
+}
+
+/* Картки каталогу з'являються по черзі */
+#grid article:nth-child(2) { animation-delay: 0.05s; }
+#grid article:nth-child(3) { animation-delay: 0.10s; }
+#grid article:nth-child(4) { animation-delay: 0.15s; }
+#grid article:nth-child(5) { animation-delay: 0.20s; }
+#grid article:nth-child(6) { animation-delay: 0.25s; }
+#grid article:nth-child(7) { animation-delay: 0.30s; }
+#grid article:nth-child(8) { animation-delay: 0.35s; }
+
+/* Для людей, яким анімація шкодить: вимикаємо рух */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ===== АДАПТАЦІЯ ===== */
+/* @media діє лише коли ширина вікна не більша за вказану.
+   Порядок: від більшого екрана до меншого, тоді менший перебиває більший.
+   Усі правила записані всередині фігурних дужок блока. */
+
+/* ----- Ноутбук: до 1100px ----- */
+@media (max-width: 1100px) {
+    main:has(#login-form),
+    main:has(#register-form) {
+        grid-template-columns: 1fr 340px;
+        column-gap: 40px;
+        padding: 40px;
+    }
+
+    .register-info {
+        padding: 28px;
+    }
+}
+
+/* ----- Планшет: до 900px ----- */
+@media (max-width: 900px) {
+    /* Блоки сітки можуть стискатися, а таблиця прокручується всередині */
+    main > * {
+        min-width: 0;
+    }
+
+    /* Футер: карта під контактами */
+    footer:has(iframe) {
+        grid-template-columns: 1fr;
+    }
+
+    footer:has(iframe) iframe {
+        grid-column: 1;
+        grid-row: auto;
+        height: 240px;
+        margin-top: 12px;
+    }
+
+    /* Вхід і реєстрація: одна колонка, панель знизу */
+    main:has(#login-form),
+    main:has(#register-form) {
+        grid-template-columns: 1fr;
+        width: auto;
+        margin: 16px;
+        padding: 32px 28px;
+    }
+
+    #login-form {
+        max-width: none;
+    }
+
+    .register-info {
+        grid-column: 1;
+        grid-row: auto;
+        margin-top: 8px;
+    }
+
+    /* Рослина: фото зверху */
+    #plant {
+        grid-template-columns: 1fr;
+    }
+
+    #plant > img {
+        grid-column: 1;
+        grid-row: auto;
+        max-height: 420px;
+        object-fit: cover;
+    }
+
+    #plant > :not(img) {
+        grid-column: 1;
+    }
+
+    /* Кошик: одна колонка */
+    main:has(#cart-table) {
+        grid-template-columns: 1fr;
+    }
+
+    main:has(#cart-table) > section:last-of-type {
+        position: static;
+    }
+
+    /* Працівник: одна колонка */
+    main:has(#plant-form) {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+    }
+
+    main:has(#plant-form) > section:first-of-type {
+        grid-row: auto;
+    }
+
+    /* Робочий кабінет: блоки один під одним */
+    main:has(#staff-login) {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "title"
+            "profile"
+            "stats"
+            "quick"
+            "low";
+    }
+
+    /* Адмінка */
+    main:has(.subnav) {
+        grid-template-columns: 1fr;
+    }
+
+    #create-user-form,
+    #backup-form {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ----- Телефон: до 560px ----- */
+@media (max-width: 560px) {
+    /* Шапка: пошук на новому рядку */
+    header {
+        flex-wrap: wrap;
+        gap: 10px 14px;
+    }
+
+    header > a:first-child {
+        font-size: 20px;
+    }
+
+    header input[type="search"] {
+        order: 3;
+        flex-basis: 100%;
+    }
+
+    main {
+        padding: 12px;
+    }
+
+    main h1 {
+        font-size: 26px;
+    }
+
+    /* Банер на головній: вирівнюємо по відступах телефона */
+    .hero {
+        width: calc(100% - 24px);
+        padding: 20px 18px;
+    }
+
+    /* Каталог: дві картки в ряд */
+    #grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    #grid article h3 {
+        font-size: 15px;
+    }
+
+    .card-foot {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    #grid article button {
+        width: 100%;
+    }
+
+    /* Вхід і реєстрація */
+    main:has(#login-form),
+    main:has(#register-form) {
+        margin: 12px;
+        padding: 24px 18px;
+    }
+
+    main:has(#login-form) h1,
+    main:has(#register-form) h1 {
+        font-size: 30px;
+    }
+
+    #register-form {
+        grid-template-columns: 1fr;
+    }
+
+    #register-form .check,
+    #register-form button {
+        grid-column: auto;
+    }
+
+    #login-form input[type="text"],
+    #login-form input[type="password"],
+    #register-form input[type="text"],
+    #register-form input[type="tel"],
+    #register-form input[type="password"] {
+        padding: 12px 14px;
+        font-size: 16px;
+    }
+
+    #login-form button,
+    #register-form button {
+        padding: 14px;
+        font-size: 17px;
+    }
+
+    .register-info {
+        padding: 22px;
+    }
+
+    .register-info h2 {
+        font-size: 22px;
+    }
+
+    .register-info ul {
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    /* Рослина */
+    #plant {
+        padding: 16px;
+    }
+
+    #plant h1 {
+        font-size: 28px;
+    }
+
+    #plant #plant-price {
+        font-size: 26px;
+    }
+
+    #plant button {
+        width: 100%;
+    }
+
+    /* Форми */
+    #plant-form fieldset {
+        grid-template-columns: 1fr;
+    }
+
+    #create-user-form,
+    #backup-form {
+        grid-template-columns: 1fr;
+    }
+
+    /* Кабінети */
+    main:is(:has(#user-login), :has(#staff-login)) > section:first-of-type {
+        padding: 16px 18px;
+        gap: 4px 20px;
+    }
+
+    main:is(:has(#user-login), :has(#staff-login)) > section:first-of-type::before {
+        width: 44px;
+        height: 44px;
+        font-size: 22px;
+    }
+
+    main:has(#staff-login) > section:nth-of-type(3) ul {
+        grid-template-columns: 1fr;
+    }
+
+    /* Футер */
+    footer:has(iframe) iframe {
+        height: 200px;
+    }
+}
+
+/* ----- Дуже малий екран: до 380px ----- */
+@media (max-width: 380px) {
+    #grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== Таблиці на телефоні: кожен рядок стає карткою ===== */
+/* Прокручувати вбік не треба: усе видно одразу, а кнопки завжди перед очима */
+@media (max-width: 700px) {
+    /* Шапку таблиці ховаємо візуально (скрінрідери її читають), підписи беремо з ::before */
+    thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+    }
+
+    table,
+    tbody,
+    tr {
+        display: block;
+    }
+
+    /* Один рядок таблиці = одна картка */
+    tr {
+        margin-bottom: 10px;
+        padding: 6px 14px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--bg);
+    }
+
+    /* Кожна комірка: підпис зліва, значення справа */
+    td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+        text-align: right;
+    }
+
+    td:last-child {
+        border-bottom: none;
+    }
+
+    td::before {
+        font-weight: bold;
+        color: var(--main);
+        text-align: left;
+    }
+
+    /* Підписи комірок (щоб не залежати від того, як рядки створює JavaScript) */
+    /* Кошик */
+    #cart-table td:nth-child(1)::before { content: "Назва"; }
+    #cart-table td:nth-child(2)::before { content: "Ціна"; }
+    #cart-table td:nth-child(3)::before { content: "Кількість"; }
+    #cart-table td:nth-child(4)::before { content: "Сума"; }
+    #cart-table td:nth-child(5)::before { content: "Дії"; }
+
+    /* Особистий кабінет: замовлення */
+    #orders-table td:nth-child(1)::before { content: "№ замовлення"; }
+    #orders-table td:nth-child(2)::before { content: "Дата"; }
+    #orders-table td:nth-child(3)::before { content: "Вміст"; }
+    #orders-table td:nth-child(4)::before { content: "Сума"; }
+    #orders-table td:nth-child(5)::before { content: "Статус"; }
+
+    /* Працівник: рослини */
+    #plants-table td:nth-child(1)::before { content: "Назва"; }
+    #plants-table td:nth-child(2)::before { content: "Категорія"; }
+    #plants-table td:nth-child(3)::before { content: "Ціна"; }
+    #plants-table td:nth-child(4)::before { content: "Залишок"; }
+    #plants-table td:nth-child(5)::before { content: "Дії"; }
+
+    /* Працівник: замовлення */
+    #staff-orders-table td:nth-child(1)::before { content: "№"; }
+    #staff-orders-table td:nth-child(2)::before { content: "Дата"; }
+    #staff-orders-table td:nth-child(3)::before { content: "Замовник"; }
+    #staff-orders-table td:nth-child(4)::before { content: "Сума"; }
+    #staff-orders-table td:nth-child(5)::before { content: "Статус"; }
+    #staff-orders-table td:nth-child(6)::before { content: "Дії"; }
+
+    /* Робочий кабінет: малий залишок */
+    #low-stock-table td:nth-child(1)::before { content: "Назва"; }
+    #low-stock-table td:nth-child(2)::before { content: "Залишок"; }
+    #low-stock-table td:nth-child(3)::before { content: "Дії"; }
+
+    /* Адмінка: користувачі */
+    #users-table td:nth-child(1)::before { content: "Логін"; }
+    #users-table td:nth-child(2)::before { content: "Роль"; }
+    #users-table td:nth-child(3)::before { content: "Статус"; }
+    #users-table td:nth-child(4)::before { content: "Остання активність"; }
+    #users-table td:nth-child(5)::before { content: "Дії"; }
+
+    /* Адмінка: резервні копії */
+    #backups-table td:nth-child(1)::before { content: "Назва"; }
+    #backups-table td:nth-child(2)::before { content: "Дата"; }
+    #backups-table td:nth-child(3)::before { content: "Розмір"; }
+    #backups-table td:nth-child(4)::before { content: "Дії"; }
+
+    /* Адмінка: журнал */
+    #log-table td:nth-child(1)::before { content: "Час"; }
+    #log-table td:nth-child(2)::before { content: "Користувач"; }
+    #log-table td:nth-child(3)::before { content: "Дія"; }
+}
